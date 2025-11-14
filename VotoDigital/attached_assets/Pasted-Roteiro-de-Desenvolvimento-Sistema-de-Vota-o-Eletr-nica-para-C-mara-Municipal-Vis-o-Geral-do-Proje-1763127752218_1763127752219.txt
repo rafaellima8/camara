@@ -1,0 +1,269 @@
+Roteiro de Desenvolvimento: Sistema de Votação Eletrônica para Câmara Municipal
+Visão Geral do Projeto
+O Sistema de Votação Eletrônica para a Câmara Municipal de Cardeal da Silva é uma solução integrada que moderniza o processo legislativo municipal, substituindo a votação manual por um sistema eletrônico seguro, transparente e eficiente. O sistema reduz o tempo de sessões em até 50%, aumenta a transparência e elimina erros manuais.
+
+
+1. Análise de Requisitos
+1.1 Requisitos Funcionais
+Tipos de Votação
+	•	Votação nominal com registro individual: Cada vereador vota e seu voto é registrado individualmente
+	•	Votação secreta para matérias específicas: Garantia de privacidade em votações sensíveis
+	•	Votação por blocos: Agiliza processos permitindo votações em grupo
+
+Controle de Tempo
+	•	Gerenciamento automático do tempo de fala dos vereadores
+	•	Cronômetro visível no painel eletrônico para controle de tempo em tempo real
+
+Registro de Presença
+	•	Autenticação biométrica ou por senha para registro de presença
+	•	Controle automático de quórum (mínimo de vereadores presentes)
+
+Integração e Transparência
+	•	Publicação automática no portal da Câmara
+	•	Integração com transmissão ao vivo
+	•	Geração de relatórios para atas e auditoria
+
+1.2 Requisitos Não Funcionais
+Segurança
+	•	Eliminação de erros manuais na contagem de votos
+	•	Garantia de integridade dos dados de votação
+	•	Rede local segura para comunicação entre dispositivos
+	•	Autenticação robusta para acesso ao sistema
+
+Performance
+	•	Redução de até 50% no tempo de sessões legislativas
+	•	Votações rápidas e eficientes
+	•	Resposta em tempo real do sistema
+
+Confiabilidade
+	•	Sistema robusto e confiável para operação crítica
+	•	Backup automático de dados
+	•	Recuperação de falhas
+
+Usabilidade
+	•	Interface intuitiva para vereadores
+	•	Fácil operação do painel eletrônico
+	•	Treinamento mínimo necessário
+
+
+2. Arquitetura do Sistema
+2.1 Componentes Principais
+￼
+2.2 Fluxo de Dados
+￼
+
+3. Roteiro de Desenvolvimento - Fases
+Fase 1: Planejamento e Design (2-3 semanas)
+Tarefas:
+	1.	Definição de Requisitos Detalhados
+	◦	Entrevistas com stakeholders (presidente, vereadores, equipe técnica)
+	◦	Documentação completa de funcionalidades
+	◦	Definição de casos de uso
+	2.	Design da Arquitetura do Sistema
+	◦	Diagrama de arquitetura geral
+	◦	Design do banco de dados (schema)
+	◦	Prototipagem de interfaces
+	3.	Planejamento de Segurança
+	◦	Estratégia de autenticação e autorização
+	◦	Plano de criptografia de dados
+	◦	Protocolo de auditoria
+	4.	Documentação Técnica
+	◦	Especificação técnica completa
+	◦	Guia de instalação
+	◦	Plano de testes
+
+
+Fase 2: Desenvolvimento do Backend (4-6 semanas)
+Tarefas:
+	1.	Configuração do Ambiente
+	◦	Setup do servidor (Node.js/Express ou Python/FastAPI)
+	◦	Configuração do banco de dados (PostgreSQL/MySQL)
+	◦	Sistema de versionamento (Git)
+	2.	Desenvolvimento de APIs REST
+	◦	Autenticação: Login, logout, gerenciamento de sessão
+	◦	Gestão de Sessões: Criar, iniciar, finalizar sessões legislativas
+	◦	Votações: Registrar votos, calcular resultados
+	◦	Presença: Registrar entrada/saída de vereadores
+	◦	Relatórios: Gerar atas, histórico de votações
+	◦	Pauta: Gerenciar ordem de votações
+	3.	Implementação do Banco de Dados
+	◦	Tabelas de usuários (vereadores, administradores)
+	◦	Tabelas de sessões e pautas
+	◦	Tabelas de votações e resultados
+	◦	Tabelas de presença
+	◦	Índices e otimizações
+	4.	Segurança
+	◦	Implementação de autenticação JWT
+	◦	Validação de entrada de dados
+	◦	Rate limiting
+	◦	Logs de auditoria
+	5.	Testes Unitários
+	◦	Testes de APIs
+	◦	Testes de lógica de negócio
+	◦	Testes de segurança
+
+
+Fase 3: Desenvolvimento do Frontend (4-5 semanas)
+Tarefas:
+	1.	Interface de Administração
+	◦	Dashboard de controle de sessão
+	◦	Gerenciamento de pauta
+	◦	Configuração de vereadores
+	◦	Visualização de relatórios
+	2.	Interface de Votação (Dispositivos)
+	◦	Tela de login/autenticação
+	◦	Tela de votação (botões para Sim/Não/Abstenção)
+	◦	Tela de controle de tempo
+	◦	Tela de presença
+	3.	Painel Eletrônico (Tela LED)
+	◦	Exibição de votação em tempo real
+	◦	Placar de votos
+	◦	Cronômetro
+	◦	Informações da sessão
+	4.	Portal de Transparência
+	◦	Página de resultados de votações
+	◦	Histórico de votações
+	◦	Relatórios públicos
+	◦	Integração com transmissão ao vivo
+	5.	Design Responsivo
+	◦	Adaptação para diferentes tamanhos de tela
+	◦	Compatibilidade com tablets e dispositivos móveis
+
+
+Fase 4: Integração e Testes (3-4 semanas)
+Tarefas:
+	1.	Integração de Componentes
+	◦	Conexão entre frontend e backend
+	◦	Sincronização de dados em tempo real
+	◦	Testes de comunicação entre dispositivos
+	2.	Testes de Sistema
+	◦	Testes de integração
+	◦	Testes de carga
+	◦	Testes de segurança
+	◦	Testes de usabilidade
+	3.	Testes de Aceitação
+	◦	Validação com stakeholders
+	◦	Simulação de sessões reais
+	◦	Feedback e ajustes
+	4.	Documentação de Testes
+	◦	Plano de testes
+	◦	Casos de teste
+	◦	Relatório de resultados
+
+
+Fase 5: Implantação e Treinamento (2-3 semanas)
+Tarefas:
+	1.	Preparação do Ambiente de Produção
+	◦	Configuração do servidor
+	◦	Backup e recuperação de dados
+	◦	Monitoramento e alertas
+	2.	Migração de Dados
+	◦	Importação de dados históricos (se aplicável)
+	◦	Validação de integridade
+	3.	Treinamento de Usuários
+	◦	Treinamento para administradores
+	◦	Treinamento para vereadores
+	◦	Documentação de usuário
+	◦	Suporte técnico
+	4.	Implantação Gradual
+	◦	Piloto com sessão de teste
+	◦	Ajustes finais
+	◦	Implantação completa
+
+
+Fase 6: Suporte e Manutenção (Contínuo)
+Tarefas:
+	1.	Monitoramento
+	◦	Acompanhamento de performance
+	◦	Identificação de problemas
+	◦	Análise de logs
+	2.	Suporte Técnico
+	◦	Atendimento a usuários
+	◦	Resolução de problemas
+	◦	Documentação de incidentes
+	3.	Manutenção Preventiva
+	◦	Atualizações de segurança
+	◦	Backup regular
+	◦	Testes periódicos
+	4.	Melhorias Contínuas
+	◦	Coleta de feedback
+	◦	Implementação de melhorias
+	◦	Novas funcionalidades
+
+
+4. Stack Tecnológico Recomendado
+Backend
+	•	Linguagem: Node.js (Express) ou Python (FastAPI)
+	•	Banco de Dados: PostgreSQL
+	•	Autenticação: JWT (JSON Web Tokens)
+	•	API: REST com documentação Swagger/OpenAPI
+
+Frontend
+	•	Framework: React ou Vue.js
+	•	Gerenciador de Estado: Redux ou Vuex
+	•	UI Components: Material-UI ou Bootstrap
+	•	Comunicação em Tempo Real: WebSockets (Socket.io)
+
+Infraestrutura
+	•	Servidor: Linux (Ubuntu 22.04)
+	•	Containerização: Docker
+	•	CI/CD: GitHub Actions ou GitLab CI
+	•	Monitoramento: Prometheus + Grafana
+
+
+5. Cronograma Estimado
+￼
+
+6. Instruções para o Agente de Chat
+Como usar este roteiro com o agente de chat:
+	1.	Iniciar o Projeto
+	◦	Peça ao agente: “Inicialize um projeto web full-stack chamado ‘sistema-votacao’ com banco de dados e autenticação”
+	2.	Fase 1: Planejamento
+	◦	Peça: “Crie a documentação de requisitos e design do banco de dados”
+	◦	Peça: “Gere os diagramas de arquitetura e fluxo de dados”
+	3.	Fase 2: Backend
+	◦	Peça: “Implemente as APIs de autenticação, votação e presença”
+	◦	Peça: “Configure o banco de dados com as tabelas necessárias”
+	◦	Peça: “Adicione testes unitários para as APIs”
+	4.	Fase 3: Frontend
+	◦	Peça: “Crie a interface de administração com dashboard”
+	◦	Peça: “Desenvolva a interface de votação para tablets”
+	◦	Peça: “Implemente o painel eletrônico com exibição em tempo real”
+	5.	Fase 4: Integração
+	◦	Peça: “Integre o frontend com o backend”
+	◦	Peça: “Configure WebSockets para comunicação em tempo real”
+	◦	Peça: “Realize testes de sistema e segurança”
+	6.	Fase 5: Implantação
+	◦	Peça: “Configure o ambiente de produção”
+	◦	Peça: “Crie documentação de usuário e guias de treinamento”
+
+
+7. Checklist de Desenvolvimento
+	•	Requisitos documentados e aprovados
+	•	Arquitetura definida e validada
+	•	Backend implementado e testado
+	•	Frontend implementado e testado
+	•	Integração completa
+	•	Testes de segurança realizados
+	•	Documentação finalizada
+	•	Treinamento de usuários concluído
+	•	Sistema em produção
+	•	Suporte técnico ativo
+
+
+8. Contatos e Referências
+	•	Câmara Municipal: Cardeal da Silva
+	•	Stakeholders: Presidente, Vereadores, Equipe Técnica
+	•	Documentação: Apresentação do projeto
+	•	Referências: Outras câmaras municipais com sistemas semelhantes
+
+
+Notas Importantes
+	1.	Segurança em Primeiro Lugar: O sistema lida com dados críticos de votação. Todas as medidas de segurança devem ser rigorosamente implementadas.
+	2.	Transparência: O sistema deve ser auditável e permitir verificação independente dos resultados.
+	3.	Usabilidade: A interface deve ser simples e intuitiva, pois será usada por vereadores com diferentes níveis de conhecimento técnico.
+	4.	Backup e Recuperação: Implementar estratégias robustas de backup para garantir que nenhum dado seja perdido.
+	5.	Conformidade Legal: Verificar conformidade com legislação municipal e federal sobre votações eletrônicas.
+
+
+Versão: 1.0Data: Novembro 2025Status: Pronto para Desenvolvimento
